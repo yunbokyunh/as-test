@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ML MATH — AS Level Entry Diagnostic</title>
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EZTWKH051F"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-EZTWKH051F');</script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700&family=Space+Mono:wght@400;700&display=swap');
+
+        :root {
+            --bg: #0f1117;
+            --card: #1a1d27;
+            --card-border: #2a2d3a;
+            --accent: #6c5ce7;
+            --accent-light: #a29bfe;
+            --accent-glow: rgba(108,92,231,0.15);
+            --text: #e8e6f0;
+            --text-dim: #8b87a0;
+            --success: #00b894;
+            --warning: #fdcb6e;
+            --danger: #e17055;
+            --part-a: #6c5ce7;
+            --part-b: #0984e3;
+            --part-c: #00b894;
+            --part-d: #e17055;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .top-bar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(15,17,23,0.92); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--card-border);
+            padding: 10px 20px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .top-bar .logo { font-family: 'Space Mono', monospace; font-weight: 700; font-size: 14px; color: var(--accent-light); letter-spacing: 2px; }
+        .timer-badge {
+            font-family: 'Space Mono', monospace; font-size: 13px; color: var(--text-dim);
+            background: var(--card); border: 1px solid var(--card-border);
+            padding: 5px 12px; border-radius: 20px; transition: all 0.3s;
+        }
+        .timer-badge.warning { color: var(--warning); border-color: var(--warning); }
+        .timer-badge.danger { color: var(--danger); border-color: var(--danger); animation: pulse 1s infinite; }
+        @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.6} }
+
+        .progress-track { position: fixed; top: 49px; left: 0; right: 0; z-index: 99; height: 3px; background: var(--card); }
+        .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--part-a), var(--part-b), var(--part-c), var(--part-d)); transition: width 0.4s ease; }
+
+        .container { max-width: 700px; margin: 0 auto; padding: 72px 20px 100px; }
+        .screen { display: none; }
+        .screen.active { display: block; }
+
+        /* LANDING */
+        .landing-hero { text-align: center; padding: 30px 0 20px; }
+        .landing-hero .badge { display: inline-block; font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 3px; color: var(--accent-light); border: 1px solid var(--accent); padding: 6px 16px; border-radius: 20px; margin-bottom: 20px; }
+        .landing-hero h1 { font-size: 26px; font-weight: 700; line-height: 1.3; margin-bottom: 8px; }
+        .landing-hero h1 span { color: var(--accent-light); }
+        .landing-hero .sub { font-size: 14px; color: var(--text-dim); margin-bottom: 24px; line-height: 1.6; }
+
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 24px; }
+        .info-card { background: var(--card); border: 1px solid var(--card-border); border-radius: 12px; padding: 14px; text-align: center; }
+        .info-card .num { font-family: 'Space Mono', monospace; font-size: 26px; font-weight: 700; color: var(--accent-light); }
+        .info-card .label { font-size: 11px; color: var(--text-dim); margin-top: 2px; }
+
+        .part-list { background: var(--card); border: 1px solid var(--card-border); border-radius: 12px; padding: 18px; margin-bottom: 24px; text-align: left; }
+        .part-list h3 { font-size: 12px; color: var(--text-dim); margin-bottom: 14px; letter-spacing: 1px; }
+        .part-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--card-border); }
+        .part-item:last-child { border-bottom: none; }
+        .part-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+        .part-item .name { font-size: 13px; font-weight: 500; flex: 1; }
+        .part-item .meta { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--text-dim); }
+
+        /* FORMS */
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; font-size: 13px; color: var(--text-dim); margin-bottom: 5px; font-weight: 500; }
+        .form-group input, .form-group select { width: 100%; padding: 12px 16px; background: var(--card); border: 1px solid var(--card-border); border-radius: 10px; color: var(--text); font-size: 15px; font-family: 'DM Sans', sans-serif; transition: border-color 0.2s; }
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+        .form-group select { appearance: none; cursor: pointer; }
+        .form-error { font-size: 12px; color: var(--danger); margin-top: 4px; display: none; }
+
+        /* ADD MATH TOGGLE */
+        .toggle-row { display: flex; align-items: center; justify-content: space-between; background: var(--card); border: 1px solid var(--card-border); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+        .toggle-row .toggle-label { font-size: 14px; font-weight: 500; }
+        .toggle-row .toggle-sub { font-size: 12px; color: var(--text-dim); margin-top: 2px; }
+        .toggle-switch { position: relative; width: 50px; height: 28px; flex-shrink: 0; }
+        .toggle-switch input { opacity: 0; width: 0; height: 0; }
+        .toggle-slider { position: absolute; inset: 0; cursor: pointer; background: var(--card-border); border-radius: 28px; transition: 0.3s; }
+        .toggle-slider::before { content: ''; position: absolute; width: 22px; height: 22px; border-radius: 50%; left: 3px; bottom: 3px; background: white; transition: 0.3s; }
+        .toggle-switch input:checked + .toggle-slider { background: var(--accent); }
+        .toggle-switch input:checked + .toggle-slider::before { transform: translateX(22px); }
+
+        /* QUESTION */
+        .q-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+        .q-part-tag { font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 1px; padding: 4px 10px; border-radius: 6px; color: white; font-weight: 700; }
+        .q-num-tag { font-family: 'Space Mono', monospace; font-size: 13px; color: var(--text-dim); }
+        .q-marks { margin-left: auto; font-family: 'Space Mono', monospace; font-size: 12px; color: var(--text-dim); background: var(--card); border: 1px solid var(--card-border); padding: 3px 10px; border-radius: 12px; }
+        .q-body { background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 22px; margin-bottom: 16px; font-size: 16px; line-height: 1.7; }
+        .q-body .sub-part { margin: 10px 0; padding-left: 18px; }
+        .q-body .hint { margin-top: 14px; padding: 10px 14px; background: rgba(108,92,231,0.08); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; font-size: 13px; color: var(--accent-light); }
+
+        .answer-section { margin-bottom: 14px; }
+        .answer-section label { display: block; font-size: 13px; color: var(--text-dim); margin-bottom: 5px; }
+        .answer-section textarea { width: 100%; min-height: 70px; padding: 12px; background: var(--card); border: 1px solid var(--card-border); border-radius: 10px; color: var(--text); font-size: 15px; font-family: 'DM Sans', sans-serif; resize: vertical; transition: border-color 0.2s; }
+        .answer-section textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+
+        .upload-area { border: 2px dashed var(--card-border); border-radius: 12px; padding: 20px; text-align: center; cursor: pointer; transition: all 0.2s; margin-bottom: 16px; }
+        .upload-area:hover { border-color: var(--accent); background: var(--accent-glow); }
+        .upload-area.has-file { border-color: var(--success); background: rgba(0,184,148,0.08); }
+        .upload-area .icon { font-size: 24px; margin-bottom: 6px; }
+        .upload-area .text { font-size: 12px; color: var(--text-dim); }
+        .upload-area .filename { font-size: 12px; color: var(--success); margin-top: 4px; font-weight: 500; }
+        .upload-area input[type="file"] { display: none; }
+
+        .dot-nav { position: fixed; bottom: 66px; left: 0; right: 0; display: none; justify-content: center; gap: 5px; padding: 8px; z-index: 90; background: rgba(15,17,23,0.85); backdrop-filter: blur(8px); }
+        .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--card-border); cursor: pointer; transition: all 0.2s; }
+        .dot.active { background: var(--accent); transform: scale(1.3); }
+        .dot.answered { background: var(--success); }
+        .dot.part-break { width: 2px; height: 9px; border-radius: 1px; background: var(--card-border); cursor: default; margin: 0 3px; }
+
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 100; background: rgba(15,17,23,0.95); backdrop-filter: blur(12px); border-top: 1px solid var(--card-border); padding: 10px 20px; display: none; gap: 10px; }
+        .btn { flex: 1; padding: 13px; border: none; border-radius: 12px; font-family: 'DM Sans', sans-serif; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+        .btn-secondary { background: var(--card); border: 1px solid var(--card-border); color: var(--text); }
+        .btn-primary { background: var(--accent); color: white; }
+        .btn-primary:hover { background: #5b4bd5; }
+        .btn-success { background: var(--success); color: white; }
+        .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .btn-full { width: 100%; padding: 15px; border: none; border-radius: 12px; font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.2s; margin-top: 10px; }
+
+        .review-item { background: var(--card); border: 1px solid var(--card-border); border-radius: 10px; padding: 12px 14px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; cursor: pointer; transition: border-color 0.2s; }
+        .review-item:hover { border-color: var(--accent); }
+        .review-item .q-label { font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700; width: 36px; }
+        .review-item .status { width: 8px; height: 8px; border-radius: 50%; }
+        .review-item .status.done { background: var(--success); }
+        .review-item .status.empty { background: var(--danger); }
+        .review-item .preview { flex: 1; font-size: 12px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        .result-box { background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 24px; text-align: center; margin-bottom: 20px; }
+        .result-box .emoji { font-size: 48px; margin-bottom: 12px; }
+        .result-box h2 { font-size: 20px; margin-bottom: 8px; }
+        .result-box p { font-size: 14px; color: var(--text-dim); }
+
+        .contact-box { background: rgba(108,92,231,0.06); border: 1px solid var(--accent); border-radius: 14px; padding: 20px; margin-bottom: 20px; }
+        .contact-box h3 { font-size: 15px; margin-bottom: 4px; color: var(--accent-light); }
+        .contact-box .sub { font-size: 12px; color: var(--text-dim); margin-bottom: 16px; line-height: 1.5; }
+
+        @media (max-width: 480px) {
+            .container { padding: 60px 14px 110px; }
+            .landing-hero h1 { font-size: 22px; }
+            .q-body { padding: 16px; font-size: 15px; }
+            .info-card .num { font-size: 22px; }
+        }
+        mjx-container { overflow-x: auto !important; max-width: 100% !important; }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="logo">ML MATH</div>
+    <div class="timer-badge" id="timer">60:00</div>
+</div>
+<div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+<!-- ===== SCREEN 1: LANDING ===== -->
+<div class="screen active" id="screen-landing">
+<div class="container">
+    <div class="landing-hero">
+        <div class="badge">CIE 9709 · PURE MATHEMATICS 1</div>
+        <h1>AS Level Entry<br><span>Diagnostic Test</span></h1>
+        <p class="sub">A-Level 준비가 되어 있는지 확인하는 진단 테스트입니다.<br>Are you ready for A-Level? Let's find out.</p>
+    </div>
+    <div class="info-grid">
+        <div class="info-card"><div class="num">20</div><div class="label">Questions</div></div>
+        <div class="info-card"><div class="num">60</div><div class="label">Minutes</div></div>
+        <div class="info-card"><div class="num">80</div><div class="label">Total Marks</div></div>
+        <div class="info-card"><div class="num">4</div><div class="label">Parts</div></div>
+    </div>
+    <div class="part-list">
+        <h3>TEST STRUCTURE</h3>
+        <div class="part-item"><div class="part-dot" style="background:var(--part-a)"></div><div class="name">Part A — Algebraic Readiness</div><div class="meta">Q1–5 · 12 min</div></div>
+        <div class="part-item"><div class="part-dot" style="background:var(--part-b)"></div><div class="name">Part B — Functions & Coord Geometry</div><div class="meta">Q6–10 · 15 min</div></div>
+        <div class="part-item"><div class="part-dot" style="background:var(--part-c)"></div><div class="name">Part C — Trig & Circular Measure</div><div class="meta">Q11–15 · 15 min</div></div>
+        <div class="part-item"><div class="part-dot" style="background:var(--part-d)"></div><div class="name">Part D — Calculus & Series</div><div class="meta">Q16–20 · 18 min</div></div>
+    </div>
+    <div class="part-list" style="background:rgba(108,92,231,0.06); border-color:var(--accent);">
+        <h3 style="color:var(--accent-light);">📋 INSTRUCTIONS</h3>
+        <p style="font-size:13px; line-height:1.8; color:var(--text-dim);">
+            • Answer ALL questions. Show ALL working clearly.<br>
+            • Part A: <strong style="color:var(--danger)">No Calculator</strong> | Parts B–D: <strong style="color:var(--success)">Calculator OK</strong><br>
+            • 풀이를 종이에 쓰고 사진으로 찍어 업로드하세요.<br>
+            • 모르는 문제는 접근 방법만 쓰고 넘어가세요.
+        </p>
+    </div>
+
+    <!-- LANDING FORM: 이름 + 학년 + Add Math only -->
+    <form id="landing-form">
+        <div class="form-group">
+            <label>Student Name 이름</label>
+            <input type="text" id="inp-name" placeholder="이름을 입력하세요" required>
+        </div>
+        <div class="form-group">
+            <label>Year Group 학년</label>
+            <select id="inp-year" required>
+                <option value="">Select Year</option>
+                <option value="Year 10">Year 10</option>
+                <option value="Year 11">Year 11 (IGCSE)</option>
+                <option value="Year 12">Year 12 (AS)</option>
+                <option value="Year 13">Year 13 (A2)</option>
+            </select>
+        </div>
+        <div class="toggle-row">
+            <div>
+                <div class="toggle-label">Add Maths 이수 여부</div>
+                <div class="toggle-sub">Additional Mathematics를 수강했거나 수강 중인가요?</div>
+            </div>
+            <label class="toggle-switch">
+                <input type="checkbox" id="inp-addmath">
+                <span class="toggle-slider"></span>
+            </label>
+        </div>
+        <button type="submit" class="btn-full btn-primary" style="background:var(--accent);">Start Test →</button>
+    </form>
+</div>
+</div>
+
+<!-- ===== SCREEN 2: TEST ===== -->
+<div class="screen" id="screen-test">
+<div class="container"><div id="question-area"></div></div>
+<div class="dot-nav" id="dot-nav"></div>
+<div class="bottom-nav" id="bottom-nav">
+    <button class="btn btn-secondary" id="btn-prev" onclick="navigate(-1)">← Prev</button>
+    <button class="btn btn-primary" id="btn-next" onclick="navigate(1)">Next →</button>
+</div>
+</div>
+
+<!-- ===== SCREEN 3: REVIEW + CONTACT ===== -->
+<div class="screen" id="screen-review">
+<div class="container">
+    <h2 style="margin-bottom:6px;">📋 Review Answers</h2>
+    <p style="color:var(--text-dim); font-size:13px; margin-bottom:16px;">답안을 확인하세요. 문제를 누르면 돌아갈 수 있습니다.</p>
+    <div id="review-list"></div>
+    <div class="contact-box">
+        <h3>📞 연락처 정보</h3>
+        <p class="sub">결과 분석 리포트를 받으려면 아래 정보를 입력해주세요.</p>
+        <div class="form-group"><label>School 학교</label><input type="text" id="inp-school" placeholder="학교명"></div>
+        <div class="form-group">
+            <label>보호자 연락처 (카톡 ID 또는 전화번호) *</label>
+            <input type="text" id="inp-contact" placeholder="카톡 ID 또는 전화번호">
+            <div class="form-error" id="err-contact">연락처를 입력해주세요.</div>
+        </div>
+        <div class="form-group"><label>Email (선택)</label><input type="email" id="inp-email" placeholder="이메일 주소"></div>
+    </div>
+    <button class="btn-full btn-success" id="btn-submit" onclick="submitTest()">✅ Submit Test 제출하기</button>
+    <button class="btn-full btn-secondary" style="border:1px solid var(--card-border); margin-top:8px;" onclick="goToQuestion(0)">← Back to Test</button>
+</div>
+</div>
+
+<!-- ===== SCREEN 4: RESULT ===== -->
+<div class="screen" id="screen-result">
+<div class="container"><div class="result-box" id="result-content"></div></div>
+</div>
+
+<script>
+// ============================================================
+// QUESTIONS
+// ============================================================
+const questions = [
+  { num:1, marks:4, part:'A', partTitle:'Algebraic Readiness', partColor:'var(--part-a)', noCalc:true,
+    html:`<p>Express \\( 2x^2 + 12x + 7 \\) in the form \\( a(x+p)^2 + q \\).</p>
+      <div class="sub-part"><strong>(a)</strong> Find \\( a, p, q \\).</div>
+      <div class="sub-part"><strong>(b)</strong> State the minimum value of \\( 2x^2 + 12x + 7 \\).</div>
+      <div class="hint">💡 Factor out the coefficient of x² first</div>`,
+    fields:['answer_a','answer_b'] },
+  { num:2, marks:4, part:'A', partTitle:'Algebraic Readiness', partColor:'var(--part-a)', noCalc:true,
+    html:`<p>\\( kx^2 + 8x + (k+6) = 0 \\) has <strong>no real roots</strong>. Find the set of values of \\( k \\).</p>
+      <div class="hint">💡 What condition must the discriminant satisfy?</div>`,
+    fields:['answer'] },
+  { num:3, marks:4, part:'A', partTitle:'Algebraic Readiness', partColor:'var(--part-a)', noCalc:true,
+    html:`<p>Solve: &ensp;\\( x^2 - 5x - 14 > 0 \\)</p>`,
+    fields:['answer'] },
+  { num:4, marks:4, part:'A', partTitle:'Algebraic Readiness', partColor:'var(--part-a)', noCalc:true,
+    html:`<p>Solve the simultaneous equations:</p>
+      <p style="text-align:center; margin:8px 0;">\\( y = 2x + 1 \\)</p>
+      <p style="text-align:center; margin:8px 0;">\\( x^2 + y^2 = 13 \\)</p>`,
+    fields:['answer'] },
+  { num:5, marks:4, part:'A', partTitle:'Algebraic Readiness', partColor:'var(--part-a)', noCalc:true,
+    html:`<p>Solve: &ensp;\\( x^4 - 13x^2 + 36 = 0 \\)</p>
+      <div class="hint">💡 Let \\( u = x^2 \\)</div>`,
+    fields:['answer'] },
+
+  { num:6, marks:4, part:'B', partTitle:'Functions & Coordinate Geometry', partColor:'var(--part-b)', noCalc:false,
+    html:`<p>\\( f(x)=2x+3 \\), \\( g(x)=x^2-1 \\)</p>
+      <div class="sub-part"><strong>(a)</strong> Find \\( fg(x) \\).</div>
+      <div class="sub-part"><strong>(b)</strong> Solve \\( fg(x) = 15 \\).</div>`,
+    fields:['answer_a','answer_b'] },
+  { num:7, marks:4, part:'B', partTitle:'Functions & Coordinate Geometry', partColor:'var(--part-b)', noCalc:false,
+    html:`<p>\\( h(x)=(2x-5)^3+1 \\) for \\( x>2.5 \\).</p>
+      <div class="sub-part"><strong>(a)</strong> Find \\( h^{-1}(x) \\) and state its domain.</div>
+      <div class="sub-part"><strong>(b)</strong> Sketch \\( y=h(x) \\) and \\( y=h^{-1}(x) \\) with the line of symmetry.</div>`,
+    fields:['answer_a','answer_b'] },
+  { num:8, marks:4, part:'B', partTitle:'Functions & Coordinate Geometry', partColor:'var(--part-b)', noCalc:false,
+    html:`<p>Describe fully the transformation mapping \\( y=f(x) \\) onto:</p>
+      <div class="sub-part"><strong>(a)</strong> \\( y=f(x+3)-2 \\)</div>
+      <div class="sub-part"><strong>(b)</strong> \\( y=2f(3x) \\)</div>`,
+    fields:['answer_a','answer_b'] },
+  { num:9, marks:4, part:'B', partTitle:'Functions & Coordinate Geometry', partColor:'var(--part-b)', noCalc:false,
+    html:`<p>\\( A(1,7) \\) and \\( B(5,-1) \\) are endpoints of a diameter.</p>
+      <div class="sub-part"><strong>(a)</strong> Find the equation of the circle.</div>
+      <div class="sub-part"><strong>(b)</strong> Show that \\( C(6,6) \\) lies on the circle.</div>`,
+    fields:['answer_a','answer_b'] },
+  { num:10, marks:4, part:'B', partTitle:'Functions & Coordinate Geometry', partColor:'var(--part-b)', noCalc:false,
+    html:`<p>\\( y=3x+k \\) is tangent to \\( y=x^2+2x+3 \\). Find \\( k \\).</p>
+      <div class="hint">💡 Tangent → line and curve meet at exactly one point</div>`,
+    fields:['answer'] },
+
+  { num:11, marks:4, part:'C', partTitle:'Trigonometry & Circular Measure', partColor:'var(--part-c)', noCalc:false,
+    html:`<p>Without a calculator, find the exact value of:</p>
+      <div class="sub-part"><strong>(a)</strong> \\( \\sin60°\\cos30° + \\sin^245° \\)</div>
+      <div class="sub-part"><strong>(b)</strong> \\( \\tan60° - \\tan30° \\) in simplified surd form.</div>`,
+    fields:['answer_a','answer_b'] },
+  { num:12, marks:4, part:'C', partTitle:'Trigonometry & Circular Measure', partColor:'var(--part-c)', noCalc:false,
+    html:`<p>Prove: \\( (\\sin\\theta+\\cos\\theta)^2 \\equiv 1+2\\sin\\theta\\cos\\theta \\)</p>
+      <div class="hint">💡 Expand LHS, use \\( \\sin^2\\theta+\\cos^2\\theta=1 \\)</div>`,
+    fields:['answer'] },
+  { num:13, marks:4, part:'C', partTitle:'Trigonometry & Circular Measure', partColor:'var(--part-c)', noCalc:false,
+    html:`<p>Solve for \\( 0°\\leq x\\leq 360° \\): &ensp;\\( 2\\sin^2x - 3\\sin x + 1 = 0 \\)</p>
+      <div class="hint">💡 Quadratic in \\( \\sin x \\). Find ALL solutions.</div>`,
+    fields:['answer'] },
+  { num:14, marks:4, part:'C', partTitle:'Trigonometry & Circular Measure', partColor:'var(--part-c)', noCalc:false,
+    html:`<p>Sector: radius 8 cm, angle 1.2 rad.</p>
+      <div class="sub-part"><strong>(a)</strong> Arc length.</div>
+      <div class="sub-part"><strong>(b)</strong> Sector area.</div>
+      <div class="sub-part"><strong>(c)</strong> Segment area.</div>`,
+    fields:['answer_a','answer_b','answer_c'] },
+  { num:15, marks:4, part:'C', partTitle:'Trigonometry & Circular Measure', partColor:'var(--part-c)', noCalc:false,
+    html:`<p>△ABC: \\( AB=10 \\), \\( \\angle BAC=\\frac{\\pi}{3} \\), \\( \\angle ABC=\\frac{\\pi}{4} \\). Find BC (exact surd form).</p>
+      <div class="hint">💡 Use the sine rule.</div>`,
+    fields:['answer'] },
+
+  { num:16, marks:4, part:'D', partTitle:'Calculus & Series', partColor:'var(--part-d)', noCalc:false,
+    html:`<p>In \\( (2+x)^6 \\):</p>
+      <div class="sub-part"><strong>(a)</strong> First three terms in ascending powers of \\( x \\).</div>
+      <div class="sub-part"><strong>(b)</strong> Coefficient of \\( x^3 \\).</div>`,
+    fields:['answer_a','answer_b'] },
+  { num:17, marks:4, part:'D', partTitle:'Calculus & Series', partColor:'var(--part-d)', noCalc:false,
+    html:`<p>AP: first term 5, common difference 3.</p>
+      <div class="sub-part"><strong>(a)</strong> 20th term.</div>
+      <div class="sub-part"><strong>(b)</strong> Sum of first 20 terms.</div>
+      <div class="sub-part"><strong>(c)</strong> GP: first term 5, ratio \\( \\frac{1}{2} \\). Find \\( S_\\infty \\).</div>`,
+    fields:['answer_a','answer_b','answer_c'] },
+  { num:18, marks:4, part:'D', partTitle:'Calculus & Series', partColor:'var(--part-d)', noCalc:false,
+    html:`<p>\\( y = x^3 - 6x^2 + 9x + 2 \\)</p>
+      <div class="sub-part"><strong>(a)</strong> Find \\( \\frac{dy}{dx} \\).</div>
+      <div class="sub-part"><strong>(b)</strong> Coordinates of stationary points.</div>`,
+    fields:['answer_a','answer_b'] },
+  { num:19, marks:4, part:'D', partTitle:'Calculus & Series', partColor:'var(--part-d)', noCalc:false,
+    html:`<p>\\( y = (3x-2)^4 \\)</p>
+      <div class="sub-part"><strong>(a)</strong> Find \\( \\frac{dy}{dx} \\).</div>
+      <div class="sub-part"><strong>(b)</strong> Tangent at \\( x=1 \\).</div>
+      <div class="hint">💡 Chain rule</div>`,
+    fields:['answer_a','answer_b'] },
+  { num:20, marks:4, part:'D', partTitle:'Calculus & Series', partColor:'var(--part-d)', noCalc:false,
+    html:`<p>\\( y=6x-x^2 \\) and \\( y=0 \\) enclose region R.</p>
+      <div class="sub-part"><strong>(a)</strong> Find where the curve meets \\( y=0 \\).</div>
+      <div class="sub-part"><strong>(b)</strong> Area of R by integration.</div>`,
+    fields:['answer_a','answer_b'] }
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let idx = 0;
+let sName='', sYear='', sAddMath=false;
+let sSchool='', sContact='', sEmail='';
+let answers = {}, uploads = {};
+let timerSec = 3600, timerInt = null;
+
+// ============================================================
+// LANDING
+// ============================================================
+document.getElementById('landing-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    sName = document.getElementById('inp-name').value.trim();
+    sYear = document.getElementById('inp-year').value;
+    sAddMath = document.getElementById('inp-addmath').checked;
+    if (!sName || !sYear) return;
+
+    show('screen-test');
+    document.getElementById('dot-nav').style.display = 'flex';
+    document.getElementById('bottom-nav').style.display = 'flex';
+    renderQ(); renderDots(); startTimer();
+});
+
+// ============================================================
+// SCREEN
+// ============================================================
+function show(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if (id !== 'screen-test') {
+        document.getElementById('dot-nav').style.display = 'none';
+        document.getElementById('bottom-nav').style.display = 'none';
+    }
+    // GA: track screen views
+    const names = {'screen-landing':'landing','screen-test':'test','screen-review':'review','screen-result':'result'};
+    if (typeof gtag === 'function') gtag('event','page_view',{page_title:names[id]||id, page_path:'/as-test/'+(names[id]||id)});
+}
+
+// ============================================================
+// TIMER
+// ============================================================
+function startTimer() {
+    updTimer();
+    timerInt = setInterval(() => {
+        timerSec--;
+        if (timerSec <= 0) { clearInterval(timerInt); timerSec = 0; alert('⏰ Time is up!'); showReview(); }
+        updTimer();
+    }, 1000);
+}
+function updTimer() {
+    const el = document.getElementById('timer');
+    el.textContent = `${String(Math.floor(timerSec/60)).padStart(2,'0')}:${String(timerSec%60).padStart(2,'0')}`;
+    el.className = 'timer-badge';
+    if (timerSec <= 300) el.classList.add('danger');
+    else if (timerSec <= 600) el.classList.add('warning');
+}
+
+// ============================================================
+// QUESTION
+// ============================================================
+function renderQ() {
+    const q = questions[idx];
+    const area = document.getElementById('question-area');
+
+    const first = idx === 0 || questions[idx-1].part !== q.part;
+    let banner = '';
+    if (first) {
+        const calc = q.noCalc ? '<span style="color:var(--danger)">🚫 No Calculator</span>' : '<span style="color:var(--success)">✅ Calculator OK</span>';
+        banner = `<div style="background:var(--card);border:1px solid var(--card-border);border-radius:12px;padding:14px;margin-bottom:16px;border-left:4px solid ${q.partColor}">
+            <div style="font-family:'Space Mono',monospace;font-size:11px;color:${q.partColor};letter-spacing:1px;margin-bottom:3px">PART ${q.part}</div>
+            <div style="font-size:15px;font-weight:600;margin-bottom:3px">${q.partTitle}</div>
+            <div style="font-size:12px">${calc}</div></div>`;
+    }
+
+    let fields = '';
+    q.fields.forEach(f => {
+        const key = `q${q.num}_${f}`, val = answers[key] || '';
+        const lbl = f.includes('_a')?'(a)':f.includes('_b')?'(b)':f.includes('_c')?'(c)':'Answer';
+        fields += `<div class="answer-section"><label>${lbl}</label>
+            <textarea id="input_${f}" placeholder="Type your answer..." oninput="saveA('${key}',this.value)">${val}</textarea></div>`;
+    });
+
+    const uk = `q${q.num}`, hf = uploads[uk];
+    const uhtml = hf
+        ? `<div class="icon">✅</div><div class="filename">${hf.name}</div><div class="text">Tap to replace</div>`
+        : `<div class="icon">📷</div><div class="text">Upload working photo 풀이 사진</div>`;
+
+    area.innerHTML = `${banner}
+        <div class="q-header"><span class="q-part-tag" style="background:${q.partColor}">PART ${q.part}</span>
+        <span class="q-num-tag">Q${q.num}</span><span class="q-marks">${q.marks} marks</span></div>
+        <div class="q-body">${q.html}</div>${fields}
+        <div class="upload-area${hf?' has-file':''}" onclick="document.getElementById('file-${q.num}').click()">
+        ${uhtml}<input type="file" id="file-${q.num}" accept="image/*,.pdf" capture="environment" onchange="handleUp(${q.num},this)"></div>`;
+
+    document.getElementById('btn-prev').disabled = idx === 0;
+    const bn = document.getElementById('btn-next');
+    if (idx === questions.length-1) { bn.textContent='Review →'; bn.className='btn btn-success'; bn.onclick=()=>showReview(); }
+    else { bn.textContent='Next →'; bn.className='btn btn-primary'; bn.onclick=()=>navigate(1); }
+
+    document.getElementById('progress-fill').style.width = ((idx+1)/questions.length*100)+'%';
+    if (window.MathJax?.typesetPromise) MathJax.typesetPromise([area]).catch(()=>{});
+    renderDots(); window.scrollTo(0,0);
+}
+
+// ============================================================
+// DOTS
+// ============================================================
+function renderDots() {
+    const nav = document.getElementById('dot-nav');
+    nav.innerHTML = ''; let lp = null;
+    questions.forEach((q,i) => {
+        if (lp && q.part !== lp) { const s=document.createElement('div'); s.className='dot part-break'; nav.appendChild(s); }
+        const d = document.createElement('div'); d.className = 'dot';
+        if (i===idx) d.classList.add('active');
+        if (isAns(i)) d.classList.add('answered');
+        d.onclick = () => goTo(i); nav.appendChild(d); lp = q.part;
+    });
+}
+function isAns(i) {
+    const q = questions[i];
+    return q.fields.some(f => { const v=answers[`q${q.num}_${f}`]; return v&&v.trim().length>0; }) || !!uploads[`q${q.num}`];
+}
+
+// ============================================================
+// NAV
+// ============================================================
+function navigate(dir) {
+    saveCur(); idx += dir;
+    if (idx<0) idx=0; if (idx>=questions.length) { showReview(); return; }
+    show('screen-test'); document.getElementById('dot-nav').style.display='flex'; document.getElementById('bottom-nav').style.display='flex';
+    renderQ();
+}
+function goTo(i) { saveCur(); idx=i; show('screen-test'); document.getElementById('dot-nav').style.display='flex'; document.getElementById('bottom-nav').style.display='flex'; renderQ(); }
+function saveCur() { if(idx<0||idx>=questions.length) return; const q=questions[idx]; q.fields.forEach(f=>{const el=document.getElementById(`input_${f}`); if(el) answers[`q${q.num}_${f}`]=el.value;}); }
+function saveA(k,v) { answers[k]=v; renderDots(); }
+function handleUp(n,inp) { const f=inp.files[0]; if(!f) return; uploads[`q${n}`]=f; renderQ(); }
+
+// ============================================================
+// REVIEW
+// ============================================================
+function showReview() {
+    saveCur(); show('screen-review');
+    const list = document.getElementById('review-list'); list.innerHTML = '';
+    questions.forEach((q,i) => {
+        const ans = isAns(i), hu = !!uploads[`q${q.num}`];
+        let pv = '';
+        q.fields.forEach(f => { const v=answers[`q${q.num}_${f}`]; if(v&&v.trim()) pv+=v.trim().substring(0,30)+'… '; });
+        if (!pv && hu) pv = '📷 Photo';
+        if (!pv) pv = '— Not answered';
+        const item = document.createElement('div'); item.className='review-item'; item.onclick=()=>goTo(i);
+        item.innerHTML = `<span class="q-label" style="color:${q.partColor}">Q${q.num}</span><span class="status ${ans?'done':'empty'}"></span><span class="preview">${pv}</span>`;
+        list.appendChild(item);
+    });
+}
+
+// ============================================================
+// SUBMIT
+// ============================================================
+async function submitTest() {
+    sSchool = document.getElementById('inp-school').value.trim();
+    sContact = document.getElementById('inp-contact').value.trim();
+    sEmail = document.getElementById('inp-email').value.trim();
+
+    if (!sContact) { document.getElementById('err-contact').style.display='block'; document.getElementById('inp-contact').focus(); return; }
+    document.getElementById('err-contact').style.display='none';
+
+    const btn = document.getElementById('btn-submit');
+    btn.disabled = true; btn.textContent = '📤 Submitting...';
+
+    let cnt = 0; questions.forEach((q,i)=>{if(isAns(i))cnt++;});
+    const elapsed = 3600 - timerSec, mins = Math.floor(elapsed/60);
+
+    let body = `📘 AS Level Entry Diagnostic\n`;
+    body += `Name: ${sName} | Year: ${sYear} | Add Math: ${sAddMath?'Yes':'No'}\n`;
+    body += `School: ${sSchool||'N/A'} | Contact: ${sContact} | Email: ${sEmail||'N/A'}\n`;
+    body += `Time: ${mins}min | Answered: ${cnt}/${questions.length}\n`;
+    body += `========================\n`;
+    questions.forEach(q => {
+        body += `Q${q.num}: `;
+        q.fields.forEach(f => { body += (answers[`q${q.num}_${f}`]||'-').trim()+' | '; });
+        if (uploads[`q${q.num}`]) body += '[📷]';
+        body += '\n';
+    });
+
+    try {
+        const to = setTimeout(()=>{throw new Error('timeout');}, 10000);
+        await emailjs.send('service_t23n44d','template_v9yz22i',
+            { student_name:sName, student_school:sSchool||sYear, student_year:sYear, message:body, to_email:'shoybk0115@gmail.com' },
+            '5XHd5s1F-YCFP8OYa');
+        clearTimeout(to); showResult(true,cnt,mins);
+    } catch(e) { console.error(e); dlFallback(body); showResult(false,cnt,mins); }
+}
+
+function dlFallback(body) {
+    const d = { student:{name:sName,year:sYear,addMath:sAddMath,school:sSchool,contact:sContact,email:sEmail}, answers, uploads:Object.keys(uploads).map(k=>`${k}:${uploads[k].name}`), body, ts:new Date().toISOString() };
+    const b = new Blob([JSON.stringify(d,null,2)],{type:'application/json'});
+    const u = URL.createObjectURL(b); const a = document.createElement('a');
+    a.href=u; a.download=`ML_AS_${sName}_${Date.now()}.json`; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+}
+
+function showResult(ok,cnt,mins) {
+    if(timerInt) clearInterval(timerInt);
+    show('screen-result');
+    const c = document.getElementById('result-content');
+    if (ok) {
+        c.innerHTML = `<div class="emoji">🎉</div><h2>Test Submitted!</h2><p>테스트가 성공적으로 제출되었습니다.</p>
+            <div style="margin-top:20px;padding:16px;background:rgba(0,184,148,0.1);border-radius:10px;text-align:left">
+            <p style="font-size:13px;color:var(--success);line-height:1.8">✅ ${cnt}/${questions.length} answered<br>⏱ ${mins} minutes<br>📧 답안이 선생님에게 전송되었습니다</p></div>
+            <div style="margin-top:16px;padding:16px;background:var(--card);border:1px solid var(--card-border);border-radius:10px;text-align:left">
+            <p style="font-size:13px;color:var(--text-dim);line-height:1.8">📊 48시간 내 분석 결과를 보내드립니다.<br>💬 문의: 카카오톡으로 연락주세요.<br>수고하셨습니다! 💪</p></div>`;
+    } else {
+        c.innerHTML = `<div class="emoji">📋</div><h2>Test Saved</h2><p>이메일 전송 실패 — 답안 파일이 다운로드되었습니다.</p>
+            <div style="margin-top:20px;padding:16px;background:rgba(253,203,110,0.1);border-radius:10px">
+            <p style="font-size:13px;color:var(--warning);line-height:1.8">📥 JSON 파일을 카카오톡으로 선생님께 보내주세요.</p></div>`;
+    }
+}
+</script>
+</body>
+</html>
